@@ -1,6 +1,8 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J.A.R.V.I.S.</title>
 
@@ -9,86 +11,386 @@
     box-sizing: border-box;
 }
 
+:root {
+    --cyan: #00eaff;
+    --green: #00ffa6;
+    --red: #ff173e;
+}
+
 body {
     margin: 0;
-    background: #020609;
-    color: #00eaff;
-    font-family: Consolas, monospace;
     min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 15%, #142b3e, transparent 55%),
+        linear-gradient(145deg, #080e18, #02050a);
+    color: #e7f8ff;
+    font-family: Consolas, monospace;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow: hidden;
+    padding: 20px;
+    overflow-x: hidden;
 }
+
+/* NORMAL FIRST PAGE */
 
 .container {
-    width: 90%;
-    max-width: 430px;
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 35px 25px;
     text-align: center;
-    border: 1px solid #00eaff;
-    padding: 30px 20px;
-    box-shadow: 0 0 25px #00eaff55;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff0d,
+        #ffffff04
+    );
+
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    border: 1px solid #ffffff20;
+    border-radius: 25px;
+
+    box-shadow:
+        0 25px 70px #0009,
+        inset 0 1px 1px #ffffff15;
+
+    animation: appear .8s ease;
 }
 
-h1 {
-    letter-spacing: 7px;
-    text-shadow: 0 0 15px #00eaff;
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.status {
+.logo {
+    font-size: 35px;
+    font-weight: bold;
+    letter-spacing: 8px;
+    color: #eafaff;
+    text-shadow: 0 0 18px #00cfff66;
+    margin: 10px 0;
+}
+
+.subtitle {
+    color: #8faeba;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.normal-status {
+    font-size: 10px;
+    color: #a6c0ca;
+    margin: 20px 0;
+    letter-spacing: 2px;
+}
+
+.normal-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #00d9a0;
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 8px #00d9a0;
+}
+
+.line {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffffff35,
+        transparent
+    );
+    margin: 22px 0;
+}
+
+.welcome {
     font-size: 12px;
-    margin-bottom: 35px;
-    opacity: .8;
+    line-height: 2;
+    color: #b6cbd3;
 }
 
 input {
     width: 100%;
-    padding: 14px;
-    margin: 10px 0;
-    background: #031117;
-    border: 1px solid #00eaff;
-    color: #00eaff;
+    padding: 16px;
+    margin: 9px 0;
+    background: #ffffff08;
+    border: 1px solid #ffffff25;
+    border-radius: 12px;
+    color: white;
     outline: none;
     font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+input:focus {
+    border-color: #00cfff;
+    box-shadow: 0 0 15px #00cfff22;
+}
+
+input::placeholder {
+    color: #819ba7;
 }
 
 button {
-    margin-top: 15px;
     width: 100%;
-    padding: 14px;
-    background: transparent;
-    border: 1px solid #00eaff;
-    color: #00eaff;
+    padding: 16px;
+    margin-top: 18px;
+    background: linear-gradient(110deg, #07516b, #174d79);
+    border: 1px solid #45c9ee66;
+    border-radius: 12px;
+    color: white;
     font-family: inherit;
+    font-size: 11px;
+    letter-spacing: 3px;
     cursor: pointer;
-    letter-spacing: 2px;
+    transition: .3s;
 }
 
 button:hover {
-    background: #00eaff;
-    color: #020609;
+    background: linear-gradient(110deg, #087c9e, #315eae);
+    box-shadow: 0 0 25px #00cfff33;
+    transform: translateY(-2px);
 }
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.footer {
+    margin-top: 30px;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #607783;
+}
+
+/* LOADING */
+
+#loading {
+    display: none;
+    text-align: left;
+    padding: 14px;
+    margin-top: 20px;
+    background: #061019;
+    border: 1px solid #00cfff33;
+    border-radius: 12px;
+    color: #00eaff;
+    font-size: 10px;
+    line-height: 2;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+/* JUMP SCARE */
+
+#scare {
+    display: none;
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+
+    background:
+        radial-gradient(ellipse at center, #650016 0%, #230008 42%, #030000 100%);
+
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+#scare.active {
+    display: flex;
+    animation: impact .35s ease;
+}
+
+@keyframes impact {
+    0% {
+        opacity: 0;
+        transform: scale(1.15);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(.97);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.scare-content {
+    width: 100%;
+    max-width: 500px;
+    animation: shake .45s ease;
+}
+
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    15% { transform: translateX(-12px); }
+    30% { transform: translateX(11px); }
+    45% { transform: translateX(-8px); }
+    60% { transform: translateX(7px); }
+    75% { transform: translateX(-3px); }
+}
+
+.scare-top {
+    color: #ff687f;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 35px;
+}
+
+.scare-symbol {
+    font-size: 75px;
+    color: #ff163e;
+    text-shadow:
+        0 0 15px red,
+        0 0 40px #ff001e,
+        0 0 90px #ff001e;
+    animation: symbolPulse .8s infinite alternate;
+}
+
+@keyframes symbolPulse {
+    from { transform: scale(.95); }
+    to { transform: scale(1.08); }
+}
+
+.scare-title {
+    font-size: clamp(30px, 9vw, 53px);
+    font-weight: bold;
+    letter-spacing: 3px;
+    line-height: 1.35;
+    color: white;
+    text-shadow:
+        0 0 10px red,
+        0 0 30px #ff001e,
+        0 0 65px #ff001e;
+    margin: 25px 0;
+    animation: glitch .3s infinite;
+}
+
+@keyframes glitch {
+    0%,100% { transform: translate(0); }
+    25% { transform: translate(2px,-1px); }
+    50% { transform: translate(-2px,1px); }
+    75% { transform: translate(1px,1px); }
+}
+
+.scare-bottom {
+    font-size: 10px;
+    color: #ff9aaa;
+    letter-spacing: 3px;
+    line-height: 2.2;
+    margin-top: 30px;
+}
+
+.scare-bar {
+    height: 3px;
+    width: 100%;
+    background: #45000e;
+    border-radius: 10px;
+    margin-top: 30px;
+    overflow: hidden;
+}
+
+.scare-bar::after {
+    content: "";
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: #ff163e;
+    box-shadow: 0 0 15px red;
+    animation: progress 2s linear;
+}
+
+@keyframes progress {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* FINAL SCREEN */
 
 #result {
     display: none;
 }
 
-.granted {
-    font-size: 22px;
+.result-heading {
+    font-size: 28px;
     font-weight: bold;
-    margin: 25px 0;
-    text-shadow: 0 0 15px #00eaff;
+    color: #ff3158;
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px #ff173e88;
+    margin: 28px 0;
 }
 
-.small {
-    font-size: 12px;
-    opacity: .75;
-    line-height: 1.8;
+.access-title {
+    font-size: 10px;
+    color: #a5cbd5;
+    letter-spacing: 3px;
+    margin: 25px 0 15px;
 }
 
-#loading {
-    display: none;
+.access-list {
+    display: grid;
+    gap: 10px;
+}
+
+.access-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #00ffa644;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #05251f99, #071a26bb);
+    font-size: 10px;
+    letter-spacing: 1px;
+    animation: appear .5s ease both;
+}
+
+.access-item span:last-child {
+    color: var(--green);
+    font-weight: bold;
+    text-shadow: 0 0 10px var(--green);
+}
+
+.online {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .4; }
+}
+
+.system-id {
+    color: #7794a5;
+    font-size: 9px;
+    line-height: 2.2;
     margin-top: 20px;
+}
+
+@media(max-width: 400px) {
+    .container {
+        padding: 27px 17px;
+    }
 }
 </style>
 </head>
@@ -97,20 +399,48 @@ button:hover {
 
 <div class="container">
 
-    <h1>J.A.R.V.I.S.</h1>
-
-    <div class="status">
-        PERSONAL ASSISTANT SYSTEM<br>
-        INITIALIZATION SEQUENCE
-    </div>
-
     <div id="form">
 
-        <input id="name" type="text" placeholder="ENTER YOUR NAME">
+        <div class="logo">J.A.R.V.I.S.</div>
 
-        <input id="phone" type="tel" placeholder="ENTER PHONE NUMBER">
+        <div class="subtitle">
+            PERSONAL ASSISTANT SYSTEM
+        </div>
 
-        <button onclick="start()">INITIALIZE</button>
+        <div class="line"></div>
+
+        <div class="normal-status">
+            <span class="normal-dot"></span>
+            SYSTEM READY
+        </div>
+
+        <div class="welcome">
+            WELCOME TO J.A.R.V.I.S.<br>
+            PLEASE ENTER YOUR DETAILS TO CONTINUE
+        </div>
+
+        <div class="line"></div>
+
+        <input
+            id="name"
+            type="text"
+            maxlength="40"
+            placeholder="ENTER YOUR NAME"
+            autocomplete="off"
+        >
+
+        <input
+            id="phone"
+            type="tel"
+            inputmode="numeric"
+            maxlength="10"
+            placeholder="ENTER PHONE NUMBER"
+            autocomplete="off"
+        >
+
+        <button id="startButton" onclick="start()">
+            INITIALIZE
+        </button>
 
         <div id="loading"></div>
 
@@ -118,20 +448,96 @@ button:hover {
 
     <div id="result">
 
-        <div class="small">
-            IDENTITY VERIFICATION COMPLETE
+        <div class="logo">J.A.R.V.I.S.</div>
+
+        <div class="subtitle">
+            SECURITY PROTOCOL OVERRIDDEN
         </div>
 
-        <div class="granted">
-            ACCESS GRANTED<br>
-            TO JARVIS
+        <div class="line"></div>
+
+        <div class="result-heading">
+            SYSTEM HACKED
         </div>
 
-        <div class="small">
-            WELCOME, <span id="username"></span><br><br>
-            J.A.R.V.I.S. ONLINE<br>
-            SYSTEM STATUS: READY
+        <div class="welcome">
+            IDENTITY VERIFICATION COMPLETE<br>
+            WELCOME, <span id="username"></span>
         </div>
+
+        <div class="access-title">
+            SYSTEM ACCESS STATUS
+        </div>
+
+        <div class="access-list">
+
+            <div class="access-item">
+                <span>MOBILE ACCESS</span>
+                <span>GRANTED ✓</span>
+            </div>
+
+            <div class="access-item">
+                <span>INTERNET ACCESS</span>
+                <span>GRANTED ✓</span>
+            </div>
+
+            <div class="access-item">
+                <span>MEDIA ACCESS</span>
+                <span>GRANTED ✓</span>
+            </div>
+
+            <div class="access-item">
+                <span>FILES ACCESS</span>
+                <span>GRANTED ✓</span>
+            </div>
+
+            <div class="access-item">
+                <span>PHOTO ACCESS</span>
+                <span>GRANTED ✓</span>
+            </div>
+
+        </div>
+
+        <div class="online">
+            ● J.A.R.V.I.S. ONLINE
+        </div>
+
+        <div class="system-id">
+            AUTHENTICATION: COMPLETE<br>
+            SYSTEM STATUS: ACTIVE
+        </div>
+
+    </div>
+
+    <div class="footer">
+        J.A.R.V.I.S. INTELLIGENCE SYSTEMS
+    </div>
+
+</div>
+
+<!-- SUDDEN WARNING SCREEN -->
+
+<div id="scare">
+
+    <div class="scare-content">
+
+        <div class="scare-top">
+            ⚠ CRITICAL SECURITY ALERT ⚠
+        </div>
+
+        <div class="scare-symbol">!</div>
+
+        <div class="scare-title">
+            YOUR SYSTEM<br>
+            HAS BEEN HACKED.
+        </div>
+
+        <div class="scare-bottom">
+            SECURITY BREACH DETECTED<br>
+            ALL PROTOCOLS OVERRIDDEN
+        </div>
+
+        <div class="scare-bar"></div>
 
     </div>
 
@@ -139,29 +545,50 @@ button:hover {
 
 <script>
 
+let running = false;
+
 function start() {
 
+    if (running) return;
+
     const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
 
     if (!name) {
         alert("NAME REQUIRED");
         return;
     }
 
-    document.getElementById("loading").style.display = "block";
+    if (!/^[0-9]{10}$/.test(phone)) {
+        alert("PLEASE ENTER EXACTLY 10 DIGITS");
+        return;
+    }
 
-    let messages = [
-        "SCANNING...",
-        "VERIFYING IDENTITY...",
-        "AUTHENTICATING...",
-        "ACCESS PROTOCOL ACCEPTED..."
+    running = true;
+
+    document.getElementById("startButton").disabled = true;
+
+    const loading = document.getElementById("loading");
+    loading.style.display = "block";
+
+    const messages = [
+        "> INITIALIZING SYSTEM...",
+        "> VERIFYING IDENTITY...",
+        "> CHECKING CREDENTIALS...",
+        "> ANALYZING CONNECTION...",
+        "> AUTHENTICATION IN PROGRESS...",
+        "> FINALIZING..."
     ];
 
     let i = 0;
 
     const interval = setInterval(() => {
 
-        document.getElementById("loading").innerText = messages[i];
+        const line = document.createElement("div");
+        line.textContent = messages[i];
+
+        loading.appendChild(line);
+        loading.scrollTop = loading.scrollHeight;
 
         i++;
 
@@ -171,16 +598,27 @@ function start() {
 
             setTimeout(() => {
 
-                document.getElementById("form").style.display = "none";
-                document.getElementById("result").style.display = "block";
+                document.getElementById("scare").classList.add("active");
 
-                document.getElementById("username").innerText =
-                    name.toUpperCase();
+                setTimeout(() => {
 
-            }, 700);
+                    document.getElementById("scare").classList.remove("active");
+
+                    document.getElementById("form").style.display = "none";
+
+                    document.getElementById("result").style.display = "block";
+
+                    document.getElementById("username").textContent =
+                        name.toUpperCase();
+
+                }, 2300);
+
+            }, 500);
+
         }
 
-    }, 700);
+    }, 850);
+
 }
 
 </script>
