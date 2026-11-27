@@ -5,623 +5,249 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J.A.R.V.I.S.</title>
-
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:flex;align-items:center;
+ justify-content:center;background:radial-gradient(circle at top,#102b3b,#020609 65%);
+ color:#00eaff;font-family:Consolas,monospace;padding:20px;
 }
-
-:root {
-    --cyan: #00eaff;
-    --green: #00ffa6;
-    --red: #ff173e;
+.container{
+ width:min(100%,430px);padding:35px 28px;text-align:center;
+ border:1px solid #176477;border-radius:25px;
+ background:rgba(5,20,29,.88);box-shadow:0 0 35px #00eaff22;
 }
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 50% 15%, #142b3e, transparent 55%),
-        linear-gradient(145deg, #080e18, #02050a);
-    color: #e7f8ff;
-    font-family: Consolas, monospace;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    overflow-x: hidden;
+h1{letter-spacing:7px;text-shadow:0 0 15px #00eaff}
+.subtitle{color:#8aaeb8;font-size:12px;letter-spacing:2px;margin-bottom:30px}
+input{
+ width:100%;padding:15px;margin:10px 0;background:#0008;
+ border:1px solid #176477;border-radius:12px;color:white;
+ font:15px Consolas;outline:none;
 }
-
-/* NORMAL FIRST PAGE */
-
-.container {
-    position: relative;
-    width: 100%;
-    max-width: 440px;
-    padding: 35px 25px;
-    text-align: center;
-
-    background: linear-gradient(
-        145deg,
-        #ffffff0d,
-        #ffffff04
-    );
-
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
-
-    border: 1px solid #ffffff20;
-    border-radius: 25px;
-
-    box-shadow:
-        0 25px 70px #0009,
-        inset 0 1px 1px #ffffff15;
-
-    animation: appear .8s ease;
+button{
+ width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;
+ background:linear-gradient(90deg,#00bcd4,#00eaff);
+ color:#001015;font-weight:bold;letter-spacing:2px;cursor:pointer;
+ font-family:inherit;
 }
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+#log{display:none;text-align:left;margin-top:25px;font-size:12px;line-height:2;color:#00ff9d}
+#result{display:none;margin-top:25px;color:#00ff9d}
+#result h2{text-shadow:0 0 15px #00ff9d;letter-spacing:3px}
+.status{padding:11px;margin:8px 0;border:1px solid #00ff9d44;border-radius:9px;text-align:left}
+#scare{
+ position:fixed;inset:0;z-index:10;display:none;
+ align-items:center;justify-content:center;flex-direction:column;
+ padding:20px;text-align:center;background:#240000;color:white;
 }
-
-.logo {
-    font-size: 35px;
-    font-weight: bold;
-    letter-spacing: 8px;
-    color: #eafaff;
-    text-shadow: 0 0 18px #00cfff66;
-    margin: 10px 0;
+#scare.active{display:flex;animation:flash .3s infinite alternate}
+#scare h1{
+ color:#ff2020;font-size:clamp(30px,8vw,58px);
+ letter-spacing:3px;text-shadow:0 0 25px red;
 }
-
-.subtitle {
-    color: #8faeba;
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-bottom: 30px;
-}
-
-.normal-status {
-    font-size: 10px;
-    color: #a6c0ca;
-    margin: 20px 0;
-    letter-spacing: 2px;
-}
-
-.normal-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    background: #00d9a0;
-    border-radius: 50%;
-    margin-right: 8px;
-    box-shadow: 0 0 8px #00d9a0;
-}
-
-.line {
-    height: 1px;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #ffffff35,
-        transparent
-    );
-    margin: 22px 0;
-}
-
-.welcome {
-    font-size: 12px;
-    line-height: 2;
-    color: #b6cbd3;
-}
-
-input {
-    width: 100%;
-    padding: 16px;
-    margin: 9px 0;
-    background: #ffffff08;
-    border: 1px solid #ffffff25;
-    border-radius: 12px;
-    color: white;
-    outline: none;
-    font-family: inherit;
-    font-size: 12px;
-    letter-spacing: 1px;
-    transition: .3s;
-}
-
-input:focus {
-    border-color: #00cfff;
-    box-shadow: 0 0 15px #00cfff22;
-}
-
-input::placeholder {
-    color: #819ba7;
-}
-
-button {
-    width: 100%;
-    padding: 16px;
-    margin-top: 18px;
-    background: linear-gradient(110deg, #07516b, #174d79);
-    border: 1px solid #45c9ee66;
-    border-radius: 12px;
-    color: white;
-    font-family: inherit;
-    font-size: 11px;
-    letter-spacing: 3px;
-    cursor: pointer;
-    transition: .3s;
-}
-
-button:hover {
-    background: linear-gradient(110deg, #087c9e, #315eae);
-    box-shadow: 0 0 25px #00cfff33;
-    transform: translateY(-2px);
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: wait;
-}
-
-.footer {
-    margin-top: 30px;
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #607783;
-}
-
-/* LOADING */
-
-#loading {
-    display: none;
-    text-align: left;
-    padding: 14px;
-    margin-top: 20px;
-    background: #061019;
-    border: 1px solid #00cfff33;
-    border-radius: 12px;
-    color: #00eaff;
-    font-size: 10px;
-    line-height: 2;
-    max-height: 150px;
-    overflow-y: auto;
-}
-
-/* JUMP SCARE */
-
-#scare {
-    display: none;
-    position: fixed;
-    z-index: 20;
-    inset: 0;
-
-    background:
-        radial-gradient(ellipse at center, #650016 0%, #230008 42%, #030000 100%);
-
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 25px;
-}
-
-#scare.active {
-    display: flex;
-    animation: impact .35s ease;
-}
-
-@keyframes impact {
-    0% {
-        opacity: 0;
-        transform: scale(1.15);
-    }
-    60% {
-        opacity: 1;
-        transform: scale(.97);
-    }
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-.scare-content {
-    width: 100%;
-    max-width: 500px;
-    animation: shake .45s ease;
-}
-
-@keyframes shake {
-    0%,100% { transform: translateX(0); }
-    15% { transform: translateX(-12px); }
-    30% { transform: translateX(11px); }
-    45% { transform: translateX(-8px); }
-    60% { transform: translateX(7px); }
-    75% { transform: translateX(-3px); }
-}
-
-.scare-top {
-    color: #ff687f;
-    font-size: 11px;
-    letter-spacing: 5px;
-    margin-bottom: 35px;
-}
-
-.scare-symbol {
-    font-size: 75px;
-    color: #ff163e;
-    text-shadow:
-        0 0 15px red,
-        0 0 40px #ff001e,
-        0 0 90px #ff001e;
-    animation: symbolPulse .8s infinite alternate;
-}
-
-@keyframes symbolPulse {
-    from { transform: scale(.95); }
-    to { transform: scale(1.08); }
-}
-
-.scare-title {
-    font-size: clamp(30px, 9vw, 53px);
-    font-weight: bold;
-    letter-spacing: 3px;
-    line-height: 1.35;
-    color: white;
-    text-shadow:
-        0 0 10px red,
-        0 0 30px #ff001e,
-        0 0 65px #ff001e;
-    margin: 25px 0;
-    animation: glitch .3s infinite;
-}
-
-@keyframes glitch {
-    0%,100% { transform: translate(0); }
-    25% { transform: translate(2px,-1px); }
-    50% { transform: translate(-2px,1px); }
-    75% { transform: translate(1px,1px); }
-}
-
-.scare-bottom {
-    font-size: 10px;
-    color: #ff9aaa;
-    letter-spacing: 3px;
-    line-height: 2.2;
-    margin-top: 30px;
-}
-
-.scare-bar {
-    height: 3px;
-    width: 100%;
-    background: #45000e;
-    border-radius: 10px;
-    margin-top: 30px;
-    overflow: hidden;
-}
-
-.scare-bar::after {
-    content: "";
-    display: block;
-    height: 100%;
-    width: 100%;
-    background: #ff163e;
-    box-shadow: 0 0 15px red;
-    animation: progress 2s linear;
-}
-
-@keyframes progress {
-    from { width: 0; }
-    to { width: 100%; }
-}
-
-/* FINAL SCREEN */
-
-#result {
-    display: none;
-}
-
-.result-heading {
-    font-size: 28px;
-    font-weight: bold;
-    color: #ff3158;
-    letter-spacing: 4px;
-    text-shadow: 0 0 20px #ff173e88;
-    margin: 28px 0;
-}
-
-.access-title {
-    font-size: 10px;
-    color: #a5cbd5;
-    letter-spacing: 3px;
-    margin: 25px 0 15px;
-}
-
-.access-list {
-    display: grid;
-    gap: 10px;
-}
-
-.access-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px;
-    border: 1px solid #00ffa644;
-    border-radius: 12px;
-    background: linear-gradient(110deg, #05251f99, #071a26bb);
-    font-size: 10px;
-    letter-spacing: 1px;
-    animation: appear .5s ease both;
-}
-
-.access-item span:last-child {
-    color: var(--green);
-    font-weight: bold;
-    text-shadow: 0 0 10px var(--green);
-}
-
-.online {
-    color: var(--green);
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-top: 25px;
-    animation: blink 1.5s infinite;
-}
-
-@keyframes blink {
-    50% { opacity: .4; }
-}
-
-.system-id {
-    color: #7794a5;
-    font-size: 9px;
-    line-height: 2.2;
-    margin-top: 20px;
-}
-
-@media(max-width: 400px) {
-    .container {
-        padding: 27px 17px;
-    }
+#scare p{letter-spacing:4px}
+@keyframes flash{from{background:#160000}to{background:#650000}}
+#stopAlarm{
+ display:none;position:fixed;z-index:20;bottom:25px;left:50%;
+ transform:translateX(-50%);width:min(85%,300px);
+ background:white;color:#900;
 }
 </style>
 </head>
-
 <body>
 
-<div class="container">
+<div class="container" id="mainContainer">
+ <h1>J.A.R.V.I.S.</h1>
+ <div class="subtitle">PERSONAL SYSTEM INTERFACE</div>
 
-    <div id="form">
+ <form id="accessForm">
+  <input id="name" placeholder="Enter your name" required>
+  <input id="phone" type="tel" maxlength="10" inputmode="numeric"
+   placeholder="Enter 10-digit mobile number" required>
+  <button type="submit">INITIALIZE SYSTEM</button>
+ </form>
 
-        <div class="logo">J.A.R.V.I.S.</div>
+ <div id="log"></div>
 
-        <div class="subtitle">
-            PERSONAL ASSISTANT SYSTEM
-        </div>
-
-        <div class="line"></div>
-
-        <div class="normal-status">
-            <span class="normal-dot"></span>
-            SYSTEM READY
-        </div>
-
-        <div class="welcome">
-            WELCOME TO J.A.R.V.I.S.<br>
-            PLEASE ENTER YOUR DETAILS TO CONTINUE
-        </div>
-
-        <div class="line"></div>
-
-        <input
-            id="name"
-            type="text"
-            maxlength="40"
-            placeholder="ENTER YOUR NAME"
-            autocomplete="off"
-        >
-
-        <input
-            id="phone"
-            type="tel"
-            inputmode="numeric"
-            maxlength="10"
-            placeholder="ENTER PHONE NUMBER"
-            autocomplete="off"
-        >
-
-        <button id="startButton" onclick="start()">
-            INITIALIZE
-        </button>
-
-        <div id="loading"></div>
-
-    </div>
-
-    <div id="result">
-
-        <div class="logo">J.A.R.V.I.S.</div>
-
-        <div class="subtitle">
-            SECURITY PROTOCOL OVERRIDDEN
-        </div>
-
-        <div class="line"></div>
-
-        <div class="result-heading">
-            SYSTEM HACKED
-        </div>
-
-        <div class="welcome">
-            IDENTITY VERIFICATION COMPLETE<br>
-            WELCOME, <span id="username"></span>
-        </div>
-
-        <div class="access-title">
-            SYSTEM ACCESS STATUS
-        </div>
-
-        <div class="access-list">
-
-            <div class="access-item">
-                <span>MOBILE ACCESS</span>
-                <span>GRANTED ✓</span>
-            </div>
-
-            <div class="access-item">
-                <span>INTERNET ACCESS</span>
-                <span>GRANTED ✓</span>
-            </div>
-
-            <div class="access-item">
-                <span>MEDIA ACCESS</span>
-                <span>GRANTED ✓</span>
-            </div>
-
-            <div class="access-item">
-                <span>FILES ACCESS</span>
-                <span>GRANTED ✓</span>
-            </div>
-
-            <div class="access-item">
-                <span>PHOTO ACCESS</span>
-                <span>GRANTED ✓</span>
-            </div>
-
-        </div>
-
-        <div class="online">
-            ● J.A.R.V.I.S. ONLINE
-        </div>
-
-        <div class="system-id">
-            AUTHENTICATION: COMPLETE<br>
-            SYSTEM STATUS: ACTIVE
-        </div>
-
-    </div>
-
-    <div class="footer">
-        J.A.R.V.I.S. INTELLIGENCE SYSTEMS
-    </div>
-
+ <div id="result">
+  <h2>SYSTEM HACKED</h2>
+  <p id="username"></p>
+  <div class="status">✔ MOBILE ACCESS GRANTED</div>
+  <div class="status">✔ INTERNET ACCESS GRANTED</div>
+  <div class="status">✔ MEDIA ACCESS GRANTED</div>
+  <div class="status">✔ FILES ACCESS GRANTED</div>
+  <div class="status">✔ PHOTO ACCESS GRANTED</div>
+ </div>
 </div>
-
-<!-- SUDDEN WARNING SCREEN -->
 
 <div id="scare">
-
-    <div class="scare-content">
-
-        <div class="scare-top">
-            ⚠ CRITICAL SECURITY ALERT ⚠
-        </div>
-
-        <div class="scare-symbol">!</div>
-
-        <div class="scare-title">
-            YOUR SYSTEM<br>
-            HAS BEEN HACKED.
-        </div>
-
-        <div class="scare-bottom">
-            SECURITY BREACH DETECTED<br>
-            ALL PROTOCOLS OVERRIDDEN
-        </div>
-
-        <div class="scare-bar"></div>
-
-    </div>
-
+ <h1>YOUR SYSTEM HAS BEEN HACKED.</h1>
+ <p>CRITICAL SECURITY ALERT</p>
 </div>
 
+<button id="stopAlarm">STOP ALARM</button>
+
 <script>
+let audioContext=null;
+let masterGain=null;
+let oscillators=[];
+let lfo=null;
+let alarmTimeout=null;
+let vibrationTimeout=null;
+let alarmRunning=false;
 
-let running = false;
+const stopButton=document.getElementById("stopAlarm");
 
-function start() {
+function startAlarm(){
+ stopAlarm();
 
-    if (running) return;
+ const AudioContext=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContext){
+  console.warn("Web Audio is not supported by this browser.");
+  return;
+ }
 
-    const name = document.getElementById("name").value.trim();
-    const phone = document.getElementById("phone").value.trim();
+ try{
+  audioContext=new AudioContext();
 
-    if (!name) {
-        alert("NAME REQUIRED");
-        return;
-    }
+  const start=()=>{
+   if(!audioContext||alarmRunning)return;
+   alarmRunning=true;
 
-    if (!/^[0-9]{10}$/.test(phone)) {
-        alert("PLEASE ENTER EXACTLY 10 DIGITS");
-        return;
-    }
+   masterGain=audioContext.createGain();
+   masterGain.gain.setValueAtTime(0.16,audioContext.currentTime);
+   masterGain.connect(audioContext.destination);
 
-    running = true;
+   const filter=audioContext.createBiquadFilter();
+   filter.type="lowpass";
+   filter.frequency.value=1400;
+   filter.connect(masterGain);
 
-    document.getElementById("startButton").disabled = true;
+   const oscillator=audioContext.createOscillator();
+   oscillator.type="sawtooth";
+   oscillator.frequency.value=520;
+   oscillator.connect(filter);
+   oscillator.start();
+   oscillators.push(oscillator);
 
-    const loading = document.getElementById("loading");
-    loading.style.display = "block";
+   lfo=audioContext.createOscillator();
+   const depth=audioContext.createGain();
+   lfo.frequency.value=0.7;
+   depth.gain.value=180;
+   lfo.connect(depth);
+   depth.connect(oscillator.frequency);
+   lfo.start();
 
-    const messages = [
-        "> INITIALIZING SYSTEM...",
-        "> VERIFYING IDENTITY...",
-        "> CHECKING CREDENTIALS...",
-        "> ANALYZING CONNECTION...",
-        "> AUTHENTICATION IN PROGRESS...",
-        "> FINALIZING..."
-    ];
+   stopButton.style.display="block";
+  };
 
-    let i = 0;
-
-    const interval = setInterval(() => {
-
-        const line = document.createElement("div");
-        line.textContent = messages[i];
-
-        loading.appendChild(line);
-        loading.scrollTop = loading.scrollHeight;
-
-        i++;
-
-        if (i >= messages.length) {
-
-            clearInterval(interval);
-
-            setTimeout(() => {
-
-                document.getElementById("scare").classList.add("active");
-
-                setTimeout(() => {
-
-                    document.getElementById("scare").classList.remove("active");
-
-                    document.getElementById("form").style.display = "none";
-
-                    document.getElementById("result").style.display = "block";
-
-                    document.getElementById("username").textContent =
-                        name.toUpperCase();
-
-                }, 2300);
-
-            }, 500);
-
-        }
-
-    }, 850);
-
+  if(audioContext.state==="suspended"){
+   audioContext.resume().then(start).catch(console.error);
+  }else{
+   start();
+  }
+ }catch(error){
+  console.error("Alarm error:",error);
+ }
 }
 
-</script>
+function stopAlarm(){
+ alarmRunning=false;
+ clearTimeout(alarmTimeout);
 
+ oscillators.forEach(o=>{
+  try{o.stop()}catch(e){}
+ });
+ oscillators=[];
+
+ if(lfo){
+  try{lfo.stop()}catch(e){}
+  lfo=null;
+ }
+
+ if(audioContext){
+  const oldContext=audioContext;
+  audioContext=null;
+  try{oldContext.close()}catch(e){}
+ }
+
+ stopButton.style.display="none";
+ stopVibration();
+}
+
+function startVibration(){
+ if(navigator.vibrate){
+  navigator.vibrate([250,150,250,150,450]);
+ }
+}
+
+function stopVibration(){
+ if(navigator.vibrate)navigator.vibrate(0);
+}
+
+stopButton.addEventListener("click",()=>{
+ stopAlarm();
+ document.getElementById("scare").classList.remove("active");
+});
+
+document.getElementById("accessForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+
+ if(!name)return;
+ if(!/^[0-9]{10}$/.test(phone)){
+  alert("Enter a valid 10-digit mobile number.");
+  return;
+ }
+
+ this.style.display="none";
+
+ const log=document.getElementById("log");
+ log.style.display="block";
+
+ const messages=[
+  "INITIALIZING SYSTEM...",
+  "CONNECTING TO DEVICE...",
+  "ANALYZING NETWORK...",
+  "MOBILE ACCESS GRANTED",
+  "INTERNET ACCESS GRANTED",
+  "MEDIA ACCESS GRANTED",
+  "FILES ACCESS GRANTED",
+  "PHOTO ACCESS GRANTED",
+  "FINALIZING..."
+ ];
+
+ let i=0;
+
+ const interval=setInterval(()=>{
+  if(i<messages.length){
+   log.innerHTML+="> "+messages[i]+"<br>";
+   i++;
+  }else{
+   clearInterval(interval);
+   triggerScare(name);
+  }
+ },650);
+});
+
+function triggerScare(name){
+ const scare=document.getElementById("scare");
+
+ scare.classList.add("active");
+ startAlarm();
+ startVibration();
+
+ alarmTimeout=setTimeout(()=>{
+  stopAlarm();
+  scare.classList.remove("active");
+
+  document.getElementById("log").style.display="none";
+  document.getElementById("result").style.display="block";
+  document.getElementById("username").textContent=
+   "USER: "+name.toUpperCase();
+ },3500);
+}
+</script>
 </body>
 </html>
