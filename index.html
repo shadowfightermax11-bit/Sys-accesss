@@ -5,64 +5,167 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J.A.R.V.I.S.</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;display:flex;align-items:center;
- justify-content:center;background:radial-gradient(circle at top,#102b3b,#020609 65%);
- color:#00eaff;font-family:Consolas,monospace;padding:20px;
+ margin:0;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:radial-gradient(circle at top,#102b3b,#020609 65%);
+ color:#00eaff;
+ font-family:Consolas,monospace;
 }
+
 .container{
- width:min(100%,430px);padding:35px 28px;text-align:center;
- border:1px solid #176477;border-radius:25px;
- background:rgba(5,20,29,.88);box-shadow:0 0 35px #00eaff22;
+ width:min(100%,430px);
+ padding:35px 28px;
+ text-align:center;
+ border:1px solid #176477;
+ border-radius:25px;
+ background:rgba(5,20,29,.88);
+ box-shadow:0 0 35px #00eaff22;
 }
-h1{letter-spacing:7px;text-shadow:0 0 15px #00eaff}
-.subtitle{color:#8aaeb8;font-size:12px;letter-spacing:2px;margin-bottom:30px}
+
+h1{
+ letter-spacing:7px;
+ text-shadow:0 0 15px #00eaff;
+}
+
+.subtitle{
+ color:#8aaeb8;
+ font-size:12px;
+ letter-spacing:2px;
+ margin-bottom:30px;
+}
+
 input{
- width:100%;padding:15px;margin:10px 0;background:#0008;
- border:1px solid #176477;border-radius:12px;color:white;
- font:15px Consolas;outline:none;
+ width:100%;
+ padding:15px;
+ margin:10px 0;
+ background:#0008;
+ border:1px solid #176477;
+ border-radius:12px;
+ color:white;
+ font:15px Consolas;
+ outline:none;
 }
+
+input:focus{
+ border-color:#00eaff;
+ box-shadow:0 0 12px #00eaff44;
+}
+
 button{
- width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;
+ width:100%;
+ padding:15px;
+ margin-top:18px;
+ border:0;
+ border-radius:12px;
  background:linear-gradient(90deg,#00bcd4,#00eaff);
- color:#001015;font-weight:bold;letter-spacing:2px;cursor:pointer;
+ color:#001015;
+ font-weight:bold;
+ letter-spacing:2px;
+ cursor:pointer;
  font-family:inherit;
 }
-#log{display:none;text-align:left;margin-top:25px;font-size:12px;line-height:2;color:#00ff9d}
-#result{display:none;margin-top:25px;color:#00ff9d}
-#result h2{text-shadow:0 0 15px #00ff9d;letter-spacing:3px}
-.status{padding:11px;margin:8px 0;border:1px solid #00ff9d44;border-radius:9px;text-align:left}
+
+#log{
+ display:none;
+ text-align:left;
+ margin-top:25px;
+ font-size:12px;
+ line-height:2;
+ color:#00ff9d;
+}
+
+#result{
+ display:none;
+ margin-top:25px;
+ color:#00ff9d;
+}
+
+#result h2{
+ text-shadow:0 0 15px #00ff9d;
+ letter-spacing:3px;
+}
+
+.status{
+ padding:11px;
+ margin:8px 0;
+ border:1px solid #00ff9d44;
+ border-radius:9px;
+ text-align:left;
+ background:#00ff9d08;
+}
+
 #scare{
- position:fixed;inset:0;z-index:10;display:none;
- align-items:center;justify-content:center;flex-direction:column;
- padding:20px;text-align:center;background:#240000;color:white;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ padding:20px;
+ text-align:center;
+ background:#240000;
+ color:white;
 }
-#scare.active{display:flex;animation:flash .3s infinite alternate}
+
+#scare.active{
+ display:flex;
+ animation:flash .3s infinite alternate,shake .15s infinite;
+}
+
 #scare h1{
- color:#ff2020;font-size:clamp(30px,8vw,58px);
- letter-spacing:3px;text-shadow:0 0 25px red;
+ color:#ff2020;
+ font-size:clamp(30px,8vw,58px);
+ letter-spacing:3px;
+ text-shadow:0 0 25px red;
 }
-#scare p{letter-spacing:4px}
-@keyframes flash{from{background:#160000}to{background:#650000}}
-#stopAlarm{
- display:none;position:fixed;z-index:20;bottom:25px;left:50%;
- transform:translateX(-50%);width:min(85%,300px);
- background:white;color:#900;
+
+#scare p{
+ letter-spacing:4px;
+ color:#fff;
+}
+
+@keyframes flash{
+ from{background:#160000}
+ to{background:#650000}
+}
+
+@keyframes shake{
+ 0%{transform:translate(0,0)}
+ 25%{transform:translate(3px,-2px)}
+ 50%{transform:translate(-3px,2px)}
+ 75%{transform:translate(2px,3px)}
+ 100%{transform:translate(-2px,-3px)}
 }
 </style>
 </head>
+
 <body>
 
 <div class="container" id="mainContainer">
+
  <h1>J.A.R.V.I.S.</h1>
  <div class="subtitle">PERSONAL SYSTEM INTERFACE</div>
 
  <form id="accessForm">
-  <input id="name" placeholder="Enter your name" required>
-  <input id="phone" type="tel" maxlength="10" inputmode="numeric"
-   placeholder="Enter 10-digit mobile number" required>
+  <input id="name" type="text"
+   placeholder="Enter your name" required>
+
+  <input id="phone" type="tel"
+   maxlength="10"
+   inputmode="numeric"
+   placeholder="Enter 10-digit mobile number"
+   required>
+
   <button type="submit">INITIALIZE SYSTEM</button>
  </form>
 
@@ -71,12 +174,14 @@ button{
  <div id="result">
   <h2>SYSTEM HACKED</h2>
   <p id="username"></p>
+
   <div class="status">✔ MOBILE ACCESS GRANTED</div>
   <div class="status">✔ INTERNET ACCESS GRANTED</div>
   <div class="status">✔ MEDIA ACCESS GRANTED</div>
   <div class="status">✔ FILES ACCESS GRANTED</div>
   <div class="status">✔ PHOTO ACCESS GRANTED</div>
  </div>
+
 </div>
 
 <div id="scare">
@@ -84,60 +189,96 @@ button{
  <p>CRITICAL SECURITY ALERT</p>
 </div>
 
-<button id="stopAlarm">STOP ALARM</button>
-
 <script>
 let audioContext=null;
 let masterGain=null;
 let oscillators=[];
-let lfo=null;
-let alarmTimeout=null;
-let vibrationTimeout=null;
+let lfos=[];
 let alarmRunning=false;
 
-const stopButton=document.getElementById("stopAlarm");
-
 function startAlarm(){
+
  stopAlarm();
 
  const AudioContext=window.AudioContext||window.webkitAudioContext;
- if(!AudioContext){
-  console.warn("Web Audio is not supported by this browser.");
-  return;
- }
+
+ if(!AudioContext)return;
 
  try{
   audioContext=new AudioContext();
 
   const start=()=>{
    if(!audioContext||alarmRunning)return;
+
    alarmRunning=true;
 
    masterGain=audioContext.createGain();
-   masterGain.gain.setValueAtTime(0.16,audioContext.currentTime);
+
+   // Controlled output level
+   masterGain.gain.setValueAtTime(
+    0.16,audioContext.currentTime
+   );
+
    masterGain.connect(audioContext.destination);
 
-   const filter=audioContext.createBiquadFilter();
-   filter.type="lowpass";
-   filter.frequency.value=1400;
-   filter.connect(masterGain);
+   // Main siren tone
+   const siren=audioContext.createOscillator();
+   const sirenGain=audioContext.createGain();
 
-   const oscillator=audioContext.createOscillator();
-   oscillator.type="sawtooth";
-   oscillator.frequency.value=520;
-   oscillator.connect(filter);
-   oscillator.start();
-   oscillators.push(oscillator);
+   siren.type="sawtooth";
+   siren.frequency.value=500;
+   sirenGain.gain.value=0.65;
 
-   lfo=audioContext.createOscillator();
+   const lfo=audioContext.createOscillator();
    const depth=audioContext.createGain();
-   lfo.frequency.value=0.7;
-   depth.gain.value=180;
-   lfo.connect(depth);
-   depth.connect(oscillator.frequency);
-   lfo.start();
 
-   stopButton.style.display="block";
+   lfo.frequency.value=0.55;
+   depth.gain.value=170;
+
+   lfo.connect(depth);
+   depth.connect(siren.frequency);
+
+   siren.connect(sirenGain);
+   sirenGain.connect(masterGain);
+
+   // Secondary softer siren tone
+   const second=audioContext.createOscillator();
+   const secondGain=audioContext.createGain();
+
+   second.type="triangle";
+   second.frequency.value=760;
+   secondGain.gain.value=0.25;
+
+   const secondLfo=audioContext.createOscillator();
+   const secondDepth=audioContext.createGain();
+
+   secondLfo.frequency.value=0.55;
+   secondDepth.gain.value=220;
+
+   secondLfo.connect(secondDepth);
+   secondDepth.connect(second.frequency);
+
+   second.connect(secondGain);
+   secondGain.connect(masterGain);
+
+   // Gentle pulsing for cinematic effect
+   const pulse=audioContext.createOscillator();
+   const pulseDepth=audioContext.createGain();
+
+   pulse.frequency.value=1.1;
+   pulseDepth.gain.value=0.025;
+
+   pulse.connect(pulseDepth);
+   pulseDepth.connect(masterGain.gain);
+
+   siren.start();
+   lfo.start();
+   second.start();
+   secondLfo.start();
+   pulse.start();
+
+   oscillators.push(siren,second,pulse);
+   lfos.push(lfo,secondLfo);
   };
 
   if(audioContext.state==="suspended"){
@@ -145,33 +286,35 @@ function startAlarm(){
   }else{
    start();
   }
+
  }catch(error){
-  console.error("Alarm error:",error);
+  console.error("Audio error:",error);
  }
 }
 
 function stopAlarm(){
+
  alarmRunning=false;
- clearTimeout(alarmTimeout);
 
  oscillators.forEach(o=>{
   try{o.stop()}catch(e){}
  });
- oscillators=[];
 
- if(lfo){
-  try{lfo.stop()}catch(e){}
-  lfo=null;
- }
+ lfos.forEach(o=>{
+  try{o.stop()}catch(e){}
+ });
+
+ oscillators=[];
+ lfos=[];
 
  if(audioContext){
   const oldContext=audioContext;
   audioContext=null;
-  try{oldContext.close()}catch(e){}
- }
 
- stopButton.style.display="none";
- stopVibration();
+  try{
+   oldContext.close();
+  }catch(e){}
+ }
 }
 
 function startVibration(){
@@ -181,26 +324,27 @@ function startVibration(){
 }
 
 function stopVibration(){
- if(navigator.vibrate)navigator.vibrate(0);
+ if(navigator.vibrate){
+  navigator.vibrate(0);
+ }
 }
 
-stopButton.addEventListener("click",()=>{
- stopAlarm();
- document.getElementById("scare").classList.remove("active");
-});
+document.getElementById("accessForm")
+.addEventListener("submit",function(e){
 
-document.getElementById("accessForm").addEventListener("submit",function(e){
  e.preventDefault();
 
  const name=document.getElementById("name").value.trim();
  const phone=document.getElementById("phone").value.trim();
 
  if(!name)return;
+
  if(!/^[0-9]{10}$/.test(phone)){
   alert("Enter a valid 10-digit mobile number.");
   return;
  }
 
+ // Hide form
  this.style.display="none";
 
  const log=document.getElementById("log");
@@ -221,33 +365,51 @@ document.getElementById("accessForm").addEventListener("submit",function(e){
  let i=0;
 
  const interval=setInterval(()=>{
+
   if(i<messages.length){
+
    log.innerHTML+="> "+messages[i]+"<br>";
    i++;
+
   }else{
+
    clearInterval(interval);
    triggerScare(name);
+
   }
+
  },650);
+
 });
 
 function triggerScare(name){
+
  const scare=document.getElementById("scare");
 
  scare.classList.add("active");
+
  startAlarm();
  startVibration();
 
- alarmTimeout=setTimeout(()=>{
+ // Automatically finish the scare sequence
+ setTimeout(()=>{
+
   stopAlarm();
+  stopVibration();
+
   scare.classList.remove("active");
 
   document.getElementById("log").style.display="none";
+
   document.getElementById("result").style.display="block";
+
   document.getElementById("username").textContent=
    "USER: "+name.toUpperCase();
+
  },3500);
+
 }
 </script>
+
 </body>
 </html>
